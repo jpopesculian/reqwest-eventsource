@@ -88,6 +88,22 @@ impl EventSource {
         Self::new(reqwest::Client::new().get(url)).unwrap()
     }
 
+    /// Create a simple EventSource based on a Post request
+    pub fn post<T: IntoUrl, B: Into<reqwest::Body>>(
+        url: T,
+        headers: Option<reqwest::header::HeaderMap>,
+        body: Option<B>,
+    ) -> Self {
+        let mut builder = reqwest::Client::new().post(url);
+        if let Some(headers) = headers {
+            builder = builder.headers(headers);
+        }
+        if let Some(body) = body {
+            builder = builder.body(body);
+        }
+        Self::new(builder).unwrap()
+    }
+
     /// Close the EventSource stream and stop trying to reconnect
     pub fn close(&mut self) {
         self.is_closed = true;
