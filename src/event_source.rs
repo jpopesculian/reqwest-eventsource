@@ -88,6 +88,17 @@ impl EventSource {
         Self::new(reqwest::Client::new().get(url)).unwrap()
     }
 
+    /// Create a simple EventSource based on a GET request
+    pub fn post<T: IntoUrl>(url: T, content_type: &str, input: reqwest::Body) -> Self {
+        Self::new(
+            reqwest::Client::new()
+                .post(url)
+                .body(input)
+                .header(reqwest::header::CONTENT_TYPE, content_type),
+        )
+        .unwrap()
+    }
+
     /// Close the EventSource stream and stop trying to reconnect
     pub fn close(&mut self) {
         self.is_closed = true;
