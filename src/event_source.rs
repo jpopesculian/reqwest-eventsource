@@ -88,11 +88,22 @@ impl EventSource {
         Self::new(reqwest::Client::new().get(url)).unwrap()
     }
 
-    /// Create a simple EventSource based on a GET request
+    /// Create a simple EventSource based on a POST request
     pub fn post<T: IntoUrl>(url: T, content_type: &str, input: reqwest::Body) -> Self {
         Self::new(
             reqwest::Client::new()
                 .post(url)
+                .body(input)
+                .header(reqwest::header::CONTENT_TYPE, content_type),
+        )
+        .unwrap()
+    }
+
+    /// Create a simple EventSource based on a PUT request
+    pub fn put<T: IntoUrl>(url: T, content_type: &str, input: reqwest::Body) -> Self {
+        Self::new(
+            reqwest::Client::new()
+                .put(url)
                 .body(input)
                 .header(reqwest::header::CONTENT_TYPE, content_type),
         )
