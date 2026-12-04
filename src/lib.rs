@@ -1,7 +1,7 @@
 //! Provides a simple wrapper for [`reqwest`] to provide an Event Source implementation.
 //! You can learn more about Server Sent Events (SSE) take a look at [the MDN
 //! docs](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)
-//! This crate uses [`eventsource_stream`] to wrap the underlying Bytes stream, and retries failed
+//! This crate decodes the response byte stream and retries failed
 //! requests.
 //!
 //! # Example
@@ -23,6 +23,7 @@
 #[macro_use]
 extern crate thiserror;
 
+mod decoder;
 mod error;
 mod event_source;
 mod reqwest_ext;

@@ -1,7 +1,6 @@
 use crate::error::{CannotCloneRequestError, Error};
 use crate::retry::{RetryPolicy, DEFAULT_RETRY};
 use core::pin::Pin;
-use eventsource_stream::Eventsource;
 pub use eventsource_stream::{Event as MessageEvent, EventStreamError};
 #[cfg(not(target_arch = "wasm32"))]
 use futures_core::future::BoxFuture;
@@ -169,8 +168,7 @@ impl<'a> EventSourceProjection<'a> {
 
     fn handle_response(&mut self, res: Response) {
         self.last_retry.take();
-        let mut stream = res.bytes_stream().eventsource();
-        stream.set_last_event_id(self.last_event_id.clone());
+        let stream = crate::decoder::decode(res.bytes_stream(), self.last_event_id.clone());
         self.cur_stream.replace(Box::pin(stream));
     }
 
